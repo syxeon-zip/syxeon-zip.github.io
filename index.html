@@ -142,7 +142,7 @@ function pick(n,push){
   if(push)history.replaceState(null,"","#"+P.id+"-"+(N+1));
 }
 function draw(){
-  const [id,n]=location.hash.slice(1).split("-");P=POSTS.find(p=>p.id===id)||null;
+  const [id,n]=location.hash.slice(1).split(/[?&]/)[0].split("-");P=POSTS.find(p=>p.id===id)||null;
   const rest=POSTS.filter(p=>p!==P);
   const me=`<header class="me"><a class="logo" href="#" aria-label="서연이의 옷장, 메인으로"><img src="img/p.webp" alt=""><div><h1>서연이의 옷장</h1><p>상체 있는 체형, 부해 보이지 않게</p></div></a><a class="ig" href="${INSTA}" target="_blank" rel="noopener">인스타</a></header>`;
   const foot=`<footer>실제 상품과 색, 디자인, 핏이 다를 수 있어요.<br>기재된 제휴 링크와 쿠폰 코드를 통해 상품을 구매하실 경우, 상품 구매로 발생한 수익의 일부가 작성자에게 분배됩니다.</footer>`;
