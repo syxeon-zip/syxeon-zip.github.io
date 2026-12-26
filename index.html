@@ -61,7 +61,8 @@ h2{font:700 25px/1.35 Hahmlet,serif;letter-spacing:-.03em}
 .more b,.more span{display:block;padding:0 20px}.more b{margin-top:12px}.more span{font-size:14px;color:var(--sub)}
 footer{margin:40px 20px 0;padding:18px 0 44px;border-top:1px solid var(--tile);color:var(--sub);font-size:14px}
 main{max-width:480px;margin:0 auto}
-@media(min-width:900px){main{max-width:1040px}.stage{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:44px;align-items:start}.left{position:sticky;top:0}.mirror{aspect-ratio:auto;height:calc(100vh - 178px);min-height:480px}.panel{padding-top:34px}.home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.home h2{grid-column:1/-1}.post .rail{height:300px;padding:0;max-width:none}.rail{max-width:560px;padding-left:20px}}
+@media(max-width:899px){.one .rail img:nth-child(n+5){display:none}}
+@media(min-width:900px){main{max-width:1040px}.stage{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:44px;align-items:start}.left{position:sticky;top:0}.mirror{aspect-ratio:auto;height:calc(100vh - 178px);min-height:480px}.panel{padding-top:34px}.home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.home.one{grid-template-columns:minmax(0,1fr)}.home h2{grid-column:1/-1}.post .rail{height:300px;padding:0;max-width:none}.rail{max-width:560px;padding-left:20px}}
 @media(max-width:370px){.item{grid-template-columns:64px 1fr auto;gap:10px}.item img{width:64px;height:64px}.item i{padding:9px 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.mirror img{transition:none}}
 </style></head><body><main id="app"></main>
@@ -117,41 +118,6 @@ const POSTS = [
         {img:"img/i_suede.webp", type:"가방", brand:"엔도르시", name:"벨트 스웨이드 숄더백 (커피)", price:"16,910", go:78584944, link:"https://applink.a-bly.com/ueqp1kl"},
         {img:"img/i_drop.webp", type:"목걸이", brand:"끌렌느", name:"티어 드롭 목걸이 (골드)", price:"8,900", go:2116862, link:"https://applink.a-bly.com/5pj9ybh"},
         {img:"img/i_hoop.webp", type:"귀걸이", brand:"프롤로그이어링", name:"원터치 링귀걸이 (골드 8mm)", price:"8,900", note:"사진과 비슷한 상품이에요", go:1560444, link:"https://applink.a-bly.com/qmeap9s"} ]}
-    ]},
-  { id:"winter5", sub:"데일리룩", date:"2026.12.24", title:"상체 있는 체형, 겨울엔 이렇게 입어요", priceDate:"2026.12.23",
-    looks:[
-      { img:"img/L1.webp", name:"아이보리 코트에 숏팬츠", tip:"코트 앞을 열고 브이넥으로 목선을 트면 덜 답답해 보여요.", items:[
-        {img:"img/out1.webp", type:"아우터", brand:"지브", name:"윈터 노카라 코트 (아이보리)", price:"66,700", note:"실제 상품은 칼라가 없어요", link:""},
-        {img:"img/top1.webp", type:"상의", brand:"모디무드", name:"로즈 브이넥 펀칭 니트", price:"18,100", link:""},
-        {img:"img/bot1.webp", type:"하의", brand:"더멋", name:"소프트 모직 숏팬츠 (블랙)", price:"25,450", link:""},
-        {img:"img/leg1.webp", type:"스타킹", brand:"수앤수", name:"융기모 착시 스타킹", price:"8,450", link:""},
-        {img:"img/shoe1.webp", type:"신발", brand:"더레이디", name:"더블버클 롱부츠 (블랙)", price:"24,070", link:""},
-        {img:"img/bag1.webp", type:"가방", brand:"엔도르시", name:"벨트 스웨이드 숄더백 (블랙)", price:"13,800", link:""} ]},
-      { img:"img/L2.webp", name:"블랙 퍼에 미니", tip:"퍼는 짧은 길이로, 앞은 열어서 가벼워 보이게 입어요.", items:[
-        {img:"img/out2.webp", type:"아우터", brand:"바이유어리", name:"하버 퍼자켓 (블랙)", price:"37,620", link:""},
-        {img:"img/top2.webp", type:"상의", brand:"슈가파우더", name:"세이든 레이스 랩 기모 티 (아이보리)", price:"26,010", link:""},
-        {img:"img/bot2.webp", type:"하의", brand:"하이클래식", name:"로이엘 모직 치마바지 (블랙)", price:"24,190", link:""},
-        {img:"img/leg2.webp", type:"스타킹", brand:"수앤수", name:"융기모 착시 스타킹", price:"8,450", link:""},
-        {img:"img/shoe2.webp", type:"신발", brand:"더레이디", name:"크로스 버클 셔링 롱부츠 (브라운)", price:"27,370", link:""},
-        {img:"img/bag2.webp", type:"가방", brand:"엔도르시", name:"벨트 셔링 숄더백 (브라운)", price:"16,910", link:""} ]},
-      { img:"img/L3.webp", name:"롱코트에 체크 롱스커트", tip:"롱코트와 롱스커트로 세로 선을 길게 만들어요.", items:[
-        {img:"img/out3.webp", type:"아우터", brand:"자스민벨", name:"첼브 모직 싱글 롱코트 (블랙)", price:"52,910", link:""},
-        {img:"img/top3.webp", type:"상의", brand:"애즈핏", name:"브이넥 꽈배기 니트", price:"19,500", link:""},
-        {img:"img/bot3.webp", type:"하의", brand:"델리이즈", name:"모직 체크 H라인 롱스커트", price:"23,500", link:""},
-        {img:"img/shoe3.webp", type:"신발", brand:"더레이디", name:"스웨이드 삭스 롱부츠 (블랙)", price:"21,170", link:""},
-        {img:"img/bag3.webp", type:"가방", brand:"어텀", name:"브릭레더백 (블랙)", price:"29,750", link:""} ]},
-      { img:"img/L4.webp", name:"무스탕에 트임 슬랙스", tip:"사선으로 떨어지는 랩 상의가 상체를 나눠 줘요.", items:[
-        {img:"img/out4.webp", type:"아우터", brand:"모디무드", name:"라인 퍼 무스탕 코트", price:"59,440", link:""},
-        {img:"img/top4.webp", type:"상의", brand:"하이클래식", name:"아르벤 레이스 벨벳 랩 티", price:"28,390", link:""},
-        {img:"img/bot4.webp", type:"하의", brand:"메이빈스", name:"코히 트임 슬랙스 (블랙)", price:"35,120", link:""},
-        {img:"img/shoe4.webp", type:"신발", brand:"착한구두", name:"스웨이드 앵클부츠 3cm (블랙)", price:"29,100", link:""},
-        {img:"img/bag4.webp", type:"가방", brand:"펠리", name:"스웨이드 벨트 숄더백", price:"9,200", link:""} ]},
-      { img:"img/L5.webp", name:"크롭 퍼에 부츠컷 데님", tip:"짧은 퍼로 허리선을 위로 올려 다리가 길어 보여요.", items:[
-        {img:"img/out5.webp", type:"아우터", brand:"모디무드", name:"데이즈 크롭 퍼 가디건", price:"32,050", link:""},
-        {img:"img/top5.webp", type:"상의", brand:"클래식블랑", name:"아일린 쉬폰 리본 브이넥 니트", price:"20,430", link:""},
-        {img:"img/bot5.webp", type:"하의", brand:"모디무드", name:"플랫 부츠컷 데님", price:"23,560", link:""},
-        {img:"img/shoe5.webp", type:"신발", brand:"착한구두", name:"스웨이드 앵클부츠 3cm (블랙)", price:"29,100", link:""},
-        {img:"img/bag5.webp", type:"가방", brand:"베니히로즈", name:"송치 호피 미니백 (베이지)", price:"27,970", link:""} ]}
     ]}
 ];
 /* ===================== 여기까지 ===================== */
@@ -183,7 +149,7 @@ function draw(){
   const shop=`<a class="shop" href="${SHOP}" ${out}><span>내 셀렉샵에서 모아 보기</span><span aria-hidden="true">›</span></a>`;
   const bind=()=>{document.querySelector(".logo").onclick=e=>{e.preventDefault();if(P)location.hash="";else scrollTo({top:0,behavior:"smooth"})};document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});const cp=document.getElementById("copy");if(cp)cp.onclick=()=>copyCode(cp)};
   if(!P){
-    app.innerHTML=me+coupon()+`<section class="home"><h2>어떤 릴스 보고 왔어요?</h2>${POSTS.map((p,i)=>`<button class="post" data-go="${p.id}"><div class="rail">${p.looks.slice(0,4).map(l=>`<img src="${l.img}" alt="" ${i>1?'loading="lazy"':""}>`).join("")}</div><b>${p.no?`<em>${p.no}</em>`:""}${p.title}</b><span>${p.sub?p.sub+" ":""}${p.looks.length}벌, ${p.date}</span></button>`).join("")}</section>`+shop+foot;
+    app.innerHTML=me+coupon()+`<section class="home${POSTS.length===1?" one":""}"><h2>어떤 릴스 보고 왔어요?</h2>${POSTS.map((p,i)=>`<button class="post" data-go="${p.id}"><div class="rail">${p.looks.slice(0,POSTS.length===1?8:4).map(l=>`<img src="${l.img}" alt="" ${i>1?'loading="lazy"':""}>`).join("")}</div><b>${p.no?`<em>${p.no}</em>`:""}${p.title}</b><span>${p.sub?p.sub+" ":""}${p.looks.length}벌, ${p.date}</span></button>`).join("")}</section>`+shop+foot;
     bind();scrollTo(0,0);return;
   }
   app.innerHTML=me+`<button class="back" data-go="">‹ 전체 코디</button>
