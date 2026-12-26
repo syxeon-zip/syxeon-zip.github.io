@@ -17,7 +17,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--oak);outline-offset
 .me img{width:48px;height:48px;border-radius:50%;object-fit:cover}
 h1{font:700 21px/1.25 Hahmlet,serif;letter-spacing:-.02em}
 .me p{font-size:14px;color:var(--sub)}
-.me a{margin-left:auto;font-size:14px;font-weight:600;padding:12px 0 12px 12px;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:12px;min-width:0}
+.me .ig{margin-left:auto;font-size:14px;font-weight:600;padding:12px 0 12px 12px;white-space:nowrap}
 .mirror{position:relative;overflow:hidden;background:var(--tile);touch-action:pan-y;aspect-ratio:2/3}
 .mirror img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .18s;-webkit-user-drag:none;user-select:none}
 .mirror img.on{opacity:1}
@@ -61,6 +62,7 @@ h2{font:700 25px/1.35 Hahmlet,serif;letter-spacing:-.03em}
 footer{margin:40px 20px 0;padding:18px 0 44px;border-top:1px solid var(--tile);color:var(--sub);font-size:14px}
 main{max-width:480px;margin:0 auto}
 @media(min-width:900px){main{max-width:1040px}.stage{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:44px;align-items:start}.left{position:sticky;top:0}.mirror{aspect-ratio:auto;height:calc(100vh - 178px);min-height:480px}.panel{padding-top:34px}.home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.home h2{grid-column:1/-1}.post .rail{height:300px;padding:0;max-width:none}.rail{max-width:560px;padding-left:20px}}
+@media(max-width:370px){.item{grid-template-columns:64px 1fr auto;gap:10px}.item img{width:64px;height:64px}.item i{padding:9px 10px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){.mirror img{transition:none}}
 </style></head><body><main id="app"></main>
 <script>
@@ -176,10 +178,10 @@ function pick(n,push){
 function draw(){
   const [id,n]=location.hash.slice(1).split("-");P=POSTS.find(p=>p.id===id)||null;
   const rest=POSTS.filter(p=>p!==P);
-  const me=`<header class="me"><img src="img/p.webp" alt="서연 프로필"><div><h1>서연이의 옷장</h1><p>상체 있는 체형, 부해 보이지 않게</p></div><a href="${INSTA}" target="_blank" rel="noopener">인스타</a></header>`;
+  const me=`<header class="me"><a class="logo" href="#" aria-label="서연이의 옷장, 메인으로"><img src="img/p.webp" alt=""><div><h1>서연이의 옷장</h1><p>상체 있는 체형, 부해 보이지 않게</p></div></a><a class="ig" href="${INSTA}" target="_blank" rel="noopener">인스타</a></header>`;
   const foot=`<footer>실제 상품과 색, 디자인, 핏이 다를 수 있어요.<br>기재된 제휴 링크와 쿠폰 코드를 통해 상품을 구매하실 경우, 상품 구매로 발생한 수익의 일부가 작성자에게 분배됩니다.</footer>`;
   const shop=`<a class="shop" href="${SHOP}" ${out}><span>내 셀렉샵에서 모아 보기</span><span aria-hidden="true">›</span></a>`;
-  const bind=()=>{document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});const cp=document.getElementById("copy");if(cp)cp.onclick=()=>copyCode(cp)};
+  const bind=()=>{document.querySelector(".logo").onclick=e=>{e.preventDefault();if(P)location.hash="";else scrollTo({top:0,behavior:"smooth"})};document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});const cp=document.getElementById("copy");if(cp)cp.onclick=()=>copyCode(cp)};
   if(!P){
     app.innerHTML=me+coupon()+`<section class="home"><h2>어떤 릴스 보고 왔어요?</h2>${POSTS.map((p,i)=>`<button class="post" data-go="${p.id}"><div class="rail">${p.looks.slice(0,4).map(l=>`<img src="${l.img}" alt="" ${i>1?'loading="lazy"':""}>`).join("")}</div><b>${p.no?`<em>${p.no}</em>`:""}${p.title}</b><span>${p.sub?p.sub+" ":""}${p.looks.length}벌, ${p.date}</span></button>`).join("")}</section>`+shop+foot;
     bind();scrollTo(0,0);return;
